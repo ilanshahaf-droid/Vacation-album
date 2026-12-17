@@ -799,7 +799,7 @@ $("aForgot").onclick = async () => {
   const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo:redirectTo()});
   if (error) authMsg(authErr(error)); else authMsg("", "נשלח אליך מייל עם קישור לאיפוס הסיסמה.");
 };
-$("btnLogout").onclick = () => sb.auth.signOut();
+$("btnLogout").onclick = () => sb.auth.signOut({ scope: 'local' });
 sb.auth.onAuthStateChange((ev, session) => {
   setUser(session ? session.user : null);
   if (ev === "PASSWORD_RECOVERY") setTimeout(() => modal({title:"סיסמה חדשה", submit:"שמירה",
